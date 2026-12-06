@@ -3,7 +3,7 @@
 用**预注册杀死条件 + HAC 检验 + 安慰剂对照**，复现教科书级的市场异象。
 描述性数字再好看，也要服从预设的检验——这正是本工具箱与“回测作坊”的区别。
 
-## 已复现的 10 个案例
+## 已复现的 11 个案例
 
 | # | 案例 | 市场 | 样本 | 结论 | 研报 |
 |---|------|------|------|------|------|
@@ -17,8 +17,9 @@
 | 08 | 美股暴跌次日，A 股跟跌吗 | SPY vs 510300 | 2012—2026 | 活下来：次日平均跌 0.84%，HAC t=−3.26，但只是预测关联、非因果 | [posts/68](https://haimao.app/posts/68) |
 | 09 | 美元单日大涨 0.5% 后，恒指次日跟跌吗 | DX-Y.NYB vs ^HSI | 2010—2026 | 活下来：次日平均跌 0.45%，HAC t=−6.51，但 2015—2019 年效应消失、剔除美股大跌日后缩水六成，机制未定 | [posts/72](https://haimao.app/posts/72) |
 | 10 | 油价单日暴涨 4% 后，美股次日会跌吗 | CL=F vs SPY | 2000—2026 | 被杀死：次日平均跌 0.05%，HAC t=−0.94 不显著，当天美股反而涨 0.45% | [posts/73](https://haimao.app/posts/73) |
+| 11 | 恒指创 20 日新高后次日会继续涨吗 | ^HSI | 2000—2026 | 被杀死：次日平均涨 0.07%，HAC t=1.68 不显著；去重后只剩 0.02%，462 轮独立起点说了算 | [posts/82](https://haimao.app/posts/82) |
 
-10 个假设，4 个活下来，6 个被杀死——框架没有被调成只产出阳性结果。
+11 个假设，4 个活下来，7 个被杀死——框架没有被调成只产出阳性结果。
 
 ## 快速开始
 
@@ -37,6 +38,7 @@ python examples/07_tnx_spike_qqq_spread.py
 python examples/08_spy_crash_csi_nextday.py
 python examples/09_dxy_strong_hsi_nextday.py
 python examples/10_oil_spike_spy_nextday.py
+python examples/11_hsi_20d_breakout_momentum.py
 ```
 
 每个案例都是独立脚本：下载数据（yfinance / akshare）、按事前定义构造事件、
