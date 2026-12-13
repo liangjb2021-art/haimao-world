@@ -3,7 +3,7 @@
 用**预注册杀死条件 + HAC 检验 + 安慰剂对照**，复现教科书级的市场异象。
 描述性数字再好看，也要服从预设的检验——这正是本工具箱与“回测作坊”的区别。
 
-## 已复现的 11 个案例
+## 已复现的 12 个案例
 
 | # | 案例 | 市场 | 样本 | 结论 | 研报 |
 |---|------|------|------|------|------|
@@ -19,7 +19,9 @@
 | 10 | 油价单日暴涨 4% 后，美股次日会跌吗 | CL=F vs SPY | 2000—2026 | 被杀死：次日平均跌 0.05%，HAC t=−0.94 不显著，当天美股反而涨 0.45% | [posts/73](https://haimao.app/posts/73) |
 | 11 | 恒指创 20 日新高后次日会继续涨吗 | ^HSI | 2000—2026 | 被杀死：次日平均涨 0.07%，HAC t=1.68 不显著；去重后只剩 0.02%，462 轮独立起点说了算 | [posts/82](https://haimao.app/posts/82) |
 
-11 个假设，4 个活下来，7 个被杀死——框架没有被调成只产出阳性结果。
+| 12 | 恒指跳空高开超 1% 后盘中继续涨吗 | ^HSI | 2000—2026 | 被杀死：盘中均值只 +0.06%、中位数为负，Welch/去重均不显著，效应小到不能用 | [posts/87](https://haimao.app/posts/87) |
+
+12 个假设，4 个活下来，8 个被杀死——框架没有被调成只产出阳性结果。
 
 ## 快速开始
 
@@ -39,6 +41,7 @@ python examples/08_spy_crash_csi_nextday.py
 python examples/09_dxy_strong_hsi_nextday.py
 python examples/10_oil_spike_spy_nextday.py
 python examples/11_hsi_20d_breakout_momentum.py
+python examples/12_hsi_gap_up_intraday.py
 ```
 
 每个案例都是独立脚本：下载数据（yfinance / akshare）、按事前定义构造事件、
